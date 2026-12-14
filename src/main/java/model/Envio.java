@@ -9,7 +9,7 @@ public abstract class Envio {
     private Remitente remitente;
     private String ciudadDestino;
 
-    public Envio(){
+    public Envio() {
     }
 
 
@@ -20,7 +20,7 @@ public abstract class Envio {
         this.estado = estado;
         this.codigoSeguimiento = codigoSeguimiento;
         this.remitente = remitente;
-        this.ciudadDestino=ciudadDestino;
+        this.ciudadDestino = ciudadDestino;
     }
 
     public abstract int calcularCostoBase();
@@ -37,40 +37,32 @@ public abstract class Envio {
         }
     }
 
+    public int calcularCostoEnvio() {
+        return calcularCostoEnvio(false);
+    }
+
     public int calcularCostoEnvio(boolean tieneDescuentoFrecuente) {
-        public int calcularCostoEnvio () {
-            return calcularCostoEnvio(false);
+        double costo = calcularCostoBase() * obtenerFactorZona();
+        if (tieneDescuentoFrecuente) {
+            costo = costo * 0.90;
         }
-        public int calcularCostoEnvio ( boolean tieneDescuentoFrecuente){
-            double costo = calcularCostoBase() * obtenerFactorZona();
-            if (tieneDescuentoFrecuente) {
-                costo = costo * 0.90;
-            }
-            return (int) Math.round(costo);
-        }
+        return (int) Math.round(costo);
     }
 
     public String getDescripcionContenido() {
         return descripcionContenido;
     }
 
-    private void setDescripcionContenido(String descripcionContenido) {
-        if (codigoSeguimiento == null || codigoSeguimiento.trim().isEmpty()){
-            throw new IllegalArgumentException("El código de seguimiento es obligatorio. ");
+    public void setDescripcionContenido(String descripcionContenido) {
+        if(descripcionContenido == null || descripcionContenido.trim().isEmpty()){
+            throw new IllegalArgumentException("La descripcion del contenido es obligatoria");
         }
-        String codLimpio = codigoSeguimiento.trim().toUpperCase();
-        String prefijoEsperado;
-        if ("Sobre".equalsIgnoreCase(getTipoEnvio())){
-            prefijoEsperado = "SB";
-        }else if ("Paquete".equalsIgnoreCase(getTipoEnvio())){
-            prefijoEsperado= "PQ";
-        }else {
-            prefijoEsperado = "CG";
+        if (descripcionContenido.trim().length() >60){
+            throw new IllegalArgumentException("La descripción no puede superar los 60 caracteres.");
         }
-
-        if (codLimpio.length() !=9 || !codLimpio.startsWith(prefijoEsperado + "-"))
-        this.descripcionContenido = descripcionContenido;
+        this.descripcionContenido=descripcionContenido.trim();
     }
+
 
 
     public String getZonaDestino() {
@@ -78,6 +70,10 @@ public abstract class Envio {
     }
 
     public void setZonaDestino(String zonaDestino) {
+        if(zonaDestino==null || (!zonaDestino.equals("Local") && !zonaDestino.equals("Regional") && !zonaDestino.equals("Nacional"))){
+            throw new IllegalArgumentException("La zona de destino debe ser Local, Regional o Nacional");
+        }
+
         this.zonaDestino = zonaDestino;
     }
 
@@ -86,7 +82,10 @@ public abstract class Envio {
     }
 
     public void setDestinatario(String destinatario) {
-        this.destinatario = destinatario;
+        if(destinatario == null || destinatario.trim().isEmpty()){
+            throw new IllegalArgumentException("El nombre del destinatario es obligatorio.");
+        }
+        this.destinatario = destinatario.trim();
     }
 
     public String getEstado() {
@@ -94,6 +93,11 @@ public abstract class Envio {
     }
 
     public void setEstado(String estado) {
+        if (estado==null || (!estado.equals("Admitido") &&
+                !estado.equals("En bodega") && !estado.equals("En ruta") &&
+                !estado.equals("Entregado"))){
+            throw new IllegalArgumentException("El estado debe ser Admitido, en bodega, en ruta o entregado.");
+        }
         this.estado = estado;
     }
 
@@ -101,8 +105,30 @@ public abstract class Envio {
         return codigoSeguimiento;
     }
 
-    public void setCodigoSeguimiento(String codigoSeguimiento) {
-        this.codigoSeguimiento = codigoSeguimiento;
+    private void setCodigoSeguimiento(String codigoSeguimiento) {
+        if (codigoSeguimiento == null || codigoSeguimiento.trim().isEmpty()) {
+            throw new IllegalArgumentException("El código de seguimiento es obligatorio. ");
+        }
+        String codLimpio = codigoSeguimiento.trim().toUpperCase();
+        String prefijoEsperado;
+        if ("Sobre".equalsIgnoreCase(getTipoEnvio())) {
+            prefijoEsperado = "SB";
+        } else if ("Paquete".equalsIgnoreCase(getTipoEnvio())) {
+            prefijoEsperado = "PQ";
+        } else {
+            prefijoEsperado = "CG";
+        }
+
+        if (codLimpio.length() != 9 || !codLimpio.startsWith(prefijoEsperado + "-")) {
+            throw new IllegalArgumentException("El código debe empezar con " + prefijoEsperado + "- y tener 9 caracteres.");
+        }
+        try {
+            Integer.parseInt(codLimpio.substring(3));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Los últimos 6 caracteres del código deben ser números.");
+        }
+
+        this.codigoSeguimiento = codLimpio;
     }
 
     public Remitente getRemitente() {
@@ -110,6 +136,9 @@ public abstract class Envio {
     }
 
     public void setRemitente(Remitente remitente) {
+        if(remitente==null){
+            throw new IllegalArgumentException("Todo envío debe tener un remitente asociado.");
+        }
         this.remitente = remitente;
     }
 
@@ -118,6 +147,9 @@ public abstract class Envio {
     }
 
     public void setCiudadDestino(String ciudadDestino) {
-        this.ciudadDestino = ciudadDestino;
+        if(ciudadDestino==null || ciudadDestino.trim().isEmpty()){
+            throw new IllegalArgumentException("La ciudad de destino es obligatoria.");
+        }
+        this.ciudadDestino = ciudadDestino.trim();
     }
 }
