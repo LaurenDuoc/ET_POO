@@ -2,25 +2,25 @@ package model;
 
 public abstract class Envio {
     private String descripcionContenido;
-    private String nombreDestinatario;
     private String zonaDestino;
     private String destinatario;
     private String estado;
     private String codigoSeguimiento;
     private Remitente remitente;
+    private String ciudadDestino;
 
     public Envio(){
     }
 
 
-    public Envio(String descripcionContenido, String nombreDestinatario, String zonaDestino, String destinatario, String estado, String codigoSeguimiento, Remitente remitente) {
+    public Envio(String descripcionContenido, String zonaDestino, String destinatario, String estado, String codigoSeguimiento, Remitente remitente, String ciudadDestino) {
         this.descripcionContenido = descripcionContenido;
-        this.nombreDestinatario = nombreDestinatario;
         this.zonaDestino = zonaDestino;
         this.destinatario = destinatario;
         this.estado = estado;
         this.codigoSeguimiento = codigoSeguimiento;
         this.remitente = remitente;
+        this.ciudadDestino=ciudadDestino;
     }
 
     public abstract int calcularCostoBase();
@@ -33,16 +33,20 @@ public abstract class Envio {
         } else if ("Nacional".equalsIgnoreCase(zonaDestino)) {
             return 1.5;
         } else {
-            return 1.0; // Local
+            return 1.0;
         }
     }
 
     public int calcularCostoEnvio(boolean tieneDescuentoFrecuente) {
-        double costo = calcularCostoBase() * obtenerFactorZona();
-        if (tieneDescuentoFrecuente) {
-            return (int) (costo * 0.90);
-        } else {
-            return (int) costo;
+        public int calcularCostoEnvio () {
+            return calcularCostoEnvio(false);
+        }
+        public int calcularCostoEnvio ( boolean tieneDescuentoFrecuente){
+            double costo = calcularCostoBase() * obtenerFactorZona();
+            if (tieneDescuentoFrecuente) {
+                costo = costo * 0.90;
+            }
+            return (int) Math.round(costo);
         }
     }
 
@@ -50,17 +54,24 @@ public abstract class Envio {
         return descripcionContenido;
     }
 
-    public void setDescripcionContenido(String descripcionContenido) {
+    private void setDescripcionContenido(String descripcionContenido) {
+        if (codigoSeguimiento == null || codigoSeguimiento.trim().isEmpty()){
+            throw new IllegalArgumentException("El código de seguimiento es obligatorio. ");
+        }
+        String codLimpio = codigoSeguimiento.trim().toUpperCase();
+        String prefijoEsperado;
+        if ("Sobre".equalsIgnoreCase(getTipoEnvio())){
+            prefijoEsperado = "SB";
+        }else if ("Paquete".equalsIgnoreCase(getTipoEnvio())){
+            prefijoEsperado= "PQ";
+        }else {
+            prefijoEsperado = "CG";
+        }
+
+        if (codLimpio.length() !=9 || !codLimpio.startsWith(prefijoEsperado + "-"))
         this.descripcionContenido = descripcionContenido;
     }
 
-    public String getNombreDestinatario() {
-        return nombreDestinatario;
-    }
-
-    public void setNombreDestinatario(String nombreDestinatario) {
-        this.nombreDestinatario = nombreDestinatario;
-    }
 
     public String getZonaDestino() {
         return zonaDestino;
@@ -100,5 +111,13 @@ public abstract class Envio {
 
     public void setRemitente(Remitente remitente) {
         this.remitente = remitente;
+    }
+
+    public String getCiudadDestino() {
+        return ciudadDestino;
+    }
+
+    public void setCiudadDestino(String ciudadDestino) {
+        this.ciudadDestino = ciudadDestino;
     }
 }
