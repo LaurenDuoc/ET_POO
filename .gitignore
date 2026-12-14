@@ -1,0 +1,14 @@
+# --- Compilación (Maven / Gradle / IntelliJ) ---
+target/
+build/
+out/
+.gradle/
+*.class
+# --- IntelliJ IDEA (proyectos Maven o Gradle) ---
+.idea/
+*.iml
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+# --- Registros ---
+*.log
