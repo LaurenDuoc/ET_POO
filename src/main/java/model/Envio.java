@@ -27,6 +27,25 @@ public abstract class Envio {
 
     public abstract String getTipoEnvio();
 
+    public double obtenerFactorZona() {
+        if ("Regional".equalsIgnoreCase(zonaDestino)) {
+            return 1.2;
+        } else if ("Nacional".equalsIgnoreCase(zonaDestino)) {
+            return 1.5;
+        } else {
+            return 1.0; // Local
+        }
+    }
+
+    public int calcularCostoEnvio(boolean tieneDescuentoFrecuente) {
+        double costo = calcularCostoBase() * obtenerFactorZona();
+        if (tieneDescuentoFrecuente) {
+            return (int) (costo * 0.90);
+        } else {
+            return (int) costo;
+        }
+    }
+
     public String getDescripcionContenido() {
         return descripcionContenido;
     }
