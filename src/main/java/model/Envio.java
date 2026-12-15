@@ -107,7 +107,7 @@ public abstract class Envio {
 
     private void setCodigoSeguimiento(String codigoSeguimiento) {
         if (codigoSeguimiento == null || codigoSeguimiento.trim().isEmpty()) {
-            throw new IllegalArgumentException("El código de seguimiento es obligatorio. ");
+            throw new IllegalArgumentException("El código de seguimiento es obligatorio.");
         }
         String codLimpio = codigoSeguimiento.trim().toUpperCase();
         String prefijoEsperado;
@@ -118,16 +118,9 @@ public abstract class Envio {
         } else {
             prefijoEsperado = "CG";
         }
-
-        if (codLimpio.length() != 9 || !codLimpio.startsWith(prefijoEsperado + "-")) {
-            throw new IllegalArgumentException("El código debe empezar con " + prefijoEsperado + "- y tener 9 caracteres.");
+        if (!codLimpio.matches("^" + prefijoEsperado + "-\\d{6}$")) {
+            throw new IllegalArgumentException("Para " + getTipoEnvio() + ", el código debe tener formato " + prefijoEsperado + "-XXXXXX (6 dígitos).");
         }
-        try {
-            Integer.parseInt(codLimpio.substring(3));
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Los últimos 6 caracteres del código deben ser números.");
-        }
-
         this.codigoSeguimiento = codLimpio;
     }
 
