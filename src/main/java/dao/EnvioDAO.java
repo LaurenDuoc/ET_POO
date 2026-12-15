@@ -77,7 +77,7 @@ public class EnvioDAO {
                 psEnvio.setString(1, envio.getCodigoSeguimiento());
                 psEnvio.setString(2, envio.getRemitente().getRut());
                 psEnvio.setString(3, envio.getTipoEnvio());
-                psEnvio.setString(4, envio.getDescripcion());
+                psEnvio.setString(4, envio.getDescripcionContenido());
                 psEnvio.setString(5, envio.getDestinatario());
                 psEnvio.setString(6, envio.getCiudadDestino());
                 psEnvio.setString(7, envio.getZonaDestino());
@@ -152,7 +152,7 @@ public class EnvioDAO {
             conn.setAutoCommit(false);
 
             try (PreparedStatement psEnvio = conn.prepareStatement(sqlEnvio)) {
-                psEnvio.setString(1, envio.getDescripcion());
+                psEnvio.setString(1, envio.getDescripcionContenido());
                 psEnvio.setString(2, envio.getDestinatario());
                 psEnvio.setString(3, envio.getCiudadDestino());
                 psEnvio.setString(4, envio.getZonaDestino());
