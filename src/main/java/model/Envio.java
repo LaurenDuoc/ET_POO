@@ -9,18 +9,17 @@ public abstract class Envio {
     private Remitente remitente;
     private String ciudadDestino;
 
-    public Envio() {
-    }
 
 
-    public Envio(String descripcionContenido, String zonaDestino, String destinatario, String estado, String codigoSeguimiento, Remitente remitente, String ciudadDestino) {
-        this.descripcionContenido = descripcionContenido;
-        this.zonaDestino = zonaDestino;
-        this.destinatario = destinatario;
-        this.estado = estado;
-        this.codigoSeguimiento = codigoSeguimiento;
-        this.remitente = remitente;
-        this.ciudadDestino = ciudadDestino;
+    public Envio(String codigoSeguimiento, String descripcionContenido, String destinatario,
+                 String ciudadDestino, String zonaDestino, String estado, Remitente remitente) {
+        setCodigoSeguimiento(codigoSeguimiento);
+        setDescripcionContenido(descripcionContenido);
+        setDestinatario(destinatario);
+        setCiudadDestino(ciudadDestino);
+        setZonaDestino(zonaDestino);
+        setEstado(estado);
+        setRemitente(remitente);
     }
 
     public abstract int calcularCostoBase();

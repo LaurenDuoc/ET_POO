@@ -8,11 +8,18 @@ import javafx.collections.ObservableArray;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.Label;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import model.Envio;
+import model.Pesable;
+import org.example.et_poo.HelloApplication;
 
-import java.awt.*;
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Locale;
 
@@ -81,10 +88,14 @@ public class MainController {
     }
 
     private void cargarDatos() {
-        List<Envio> datos = envioDAO.listar();
-        listaEnvios.setAll(datos);
-        actualizarIndicadores();
-        tablaEnvios.refresh();
+        try {
+            List<Envio> datos = envioDAO.listarTodos();
+            listaEnvios.setAll(datos);
+            actualizarIndicadores();
+            tablaEnvios.refresh();
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", e.getMessage());
+        }
     }
 
     private boolean esClienteFrecuente(String rutRemitente) {
@@ -115,17 +126,96 @@ public class MainController {
         });
     }
 
-    private void actualizarIndicadores(){
+    private void actualizarIndicadores() {
         int totalEnvios = listaEnvios.size();
         int sumaCostos = 0;
-        int pesoNoEntregados= 0;
+        int pesoNoEntregados = 0;
 
         for (Envio e : listaEnvios) {
             sumaCostos += calcularCostoConDescuento(e);
-            if(!("Ent" +
-                    "regado").equalsIgnoreCase(e.getEstado()) && e instanceof) {
-                pesoNoEntregados += ((pesable) e).getPesoKg();
+            if (!"Entregado".equalsIgnoreCase(e.getEstado()) && e instanceof Pesable) {
+                pesoNoEntregados += ((Pesable) e).getPesoKg();
+            }
+        }
+
+        lblTotalEnvios.setText(String.valueOf(totalEnvios));
+        lblSumaCostos.setText("$" + String.format("%,d", sumaCostos).replace(',', '.'));
+        lblPesoTotal.setText(pesoNoEntregados + " kg");
+    }
+
+    @FXML
+    private void handleNuevoEnvio() {
+        abrirFormulario(null);
+    }
+
+    @FXML
+    private void handleEditarEnvio() {
+        Envio seleccionado = tablaEnvios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Atención", "Selecciona un envío de la tabla para editar.");
+            return;
+        }
+        if ("Entregado".equalsIgnoreCase(seleccionado.getEstado())) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Operación no permitida", "Un envío en estado 'Entregado' no puede ser editado.");
+            return;
+        }
+        abrirFormulario(seleccionado);
+    }
+
+    @FXML
+    private void handleEliminarEnvio() {
+        Envio seleccionado = tablaEnvios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Atención", "Selecciona un envío de la tabla para eliminar.");
+            return;
+        }
+        if ("Entregado".equalsIgnoreCase(seleccionado.getEstado())) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Operación no permitida", "Un envío en estado 'Entregado' no puede ser eliminado.");
+            return;
+        }
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Seguro que deseas eliminar el envío " + seleccionado.getCodigoSeguimiento() + "?",
+                ButtonType.YES, ButtonType.NO);
+        confirm.setTitle("Confirmar eliminación");
+        confirm.setHeaderText(null);
+        if (confirm.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
+            try {
+                if (envioDAO.eliminar(seleccionado.getCodigoSeguimiento())) {
+                    cargarDatos();
+                }
+            } catch (SQLException e) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", e.getMessage());
             }
         }
     }
+
+    private void abrirFormulario(Envio envioAEditar) {
+        try {
+            FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("form-view.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            FormController controller = loader.getController();
+            controller.inicializarDatos(envioAEditar, listaEnvios);
+
+            Stage stage = new Stage();
+            stage.setTitle(envioAEditar == null ? "Registrar Nuevo Envío" : "Editar Envío " + envioAEditar.getCodigoSeguimiento());
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(scene);
+            stage.showAndWait();
+
+            cargarDatos();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
 }

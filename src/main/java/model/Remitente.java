@@ -6,9 +6,9 @@ public class Remitente {
     private String telefono;
 
     public Remitente(String rut, String nombreCompleto, String telefono) {
-        this.rut = rut;
-        this.nombreCompleto = nombreCompleto;
-        this.telefono = telefono;
+        setRut(rut);
+        setNombreCompleto(nombreCompleto);
+        setTelefono(telefono);
     }
 
     public String getRut() {
@@ -31,7 +31,10 @@ public class Remitente {
     }
 
     public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
+        if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre completo del remitente es obligatorio.");
+        }
+        this.nombreCompleto = nombreCompleto.trim();
     }
 
     public String getTelefono() {

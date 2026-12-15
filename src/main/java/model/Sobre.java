@@ -1,29 +1,30 @@
 package model;
 
-public class Sobre extends Envio{
+public class Sobre extends Envio {
     private int cantidadHojas;
     private String servicio;
 
-    public Sobre(String descripcionContenido, String nombreDestinatario, String zonaDestino, String destinatario, String estado, String codigoSeguimiento, Remitente remitente, int cantidadHojas, String servicio) {
-        super(descripcionContenido, nombreDestinatario, zonaDestino, destinatario, estado, codigoSeguimiento, remitente);
-        this.cantidadHojas = cantidadHojas;
-        this.servicio = servicio;
+    public Sobre(String codigoSeguimiento, String descripcion, String destinatario, String ciudadDestino,
+                 String zonaDestino, String estado, Remitente remitente, int cantidadHojas, String servicio) {
+        super(codigoSeguimiento, descripcion, destinatario, ciudadDestino, zonaDestino, estado, remitente);
+        setCantidadHojas(cantidadHojas);
+        setServicio(servicio);
     }
 
     @Override
-    public int calcularCostoBase(){
-        int costo=3000;
-        if("Certificado".equalsIgnoreCase(servicio)){
-            costo+=2000;
+    public int calcularCostoBase() {
+        int costo = 3000;
+        if ("Certificado".equalsIgnoreCase(servicio)) {
+            costo += 2000;
         }
-        if (cantidadHojas > 50){
-            costo +=1000;
+        if (cantidadHojas > 50) {
+            costo += 1000;
         }
         return costo;
     }
 
     @Override
-    public String getTipoEnvio(){
+    public String getTipoEnvio() {
         return "Sobre";
     }
 
@@ -32,7 +33,7 @@ public class Sobre extends Envio{
     }
 
     public void setCantidadHojas(int cantidadHojas) {
-        if (cantidadHojas < 1 || cantidadHojas >100){
+        if (cantidadHojas < 1 || cantidadHojas > 100) {
             throw new IllegalArgumentException("La cantidad de hojas de un sobre debe estar entre 1 y 100.  ");
         }
         this.cantidadHojas = cantidadHojas;

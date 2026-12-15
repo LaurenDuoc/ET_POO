@@ -7,7 +7,7 @@ public class Paquete extends Envio implements Pesable {
     public Paquete(String codigoSeguimiento, String descripcion, String destinatario,
                    String ciudadDestino, String zonaDestino, String estado, Remitente remitente,
                    int pesoKg, String tamano) {
-        super(codigoSeguimiento, descripcion, destinatario, ciudadDestino, zonaDestino, remitente, estado);
+        super(codigoSeguimiento, descripcion, destinatario, ciudadDestino, zonaDestino, estado, remitente);
         setPesoKg(pesoKg);
         setTamano(tamano);
     }

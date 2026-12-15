@@ -7,7 +7,7 @@ public class Carga extends Envio implements Pesable {
     public Carga(String codigoSeguimiento, String descripcion, String destinatario,
                  String ciudadDestino, String zonaDestino, String estado, Remitente remitente,
                  int pesoKg, int cantidadBultos) {
-        super(codigoSeguimiento, descripcion, destinatario, ciudadDestino, zonaDestino, remitente, estado);
+        super(codigoSeguimiento, descripcion, destinatario, ciudadDestino, zonaDestino, estado, remitente);
         setPesoKg(pesoKg);
         setCantidadBultos(cantidadBultos);
     }

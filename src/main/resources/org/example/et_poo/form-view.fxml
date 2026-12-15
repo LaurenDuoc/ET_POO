@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.FormController"
+      spacing="14" prefWidth="540" styleClass="form-pane">
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label text="Datos del Remitente" styleClass="section-title"/>
+    <CheckBox fx:id="chkNuevoRemitente" text="Registrar nuevo remitente"/>
+    <GridPane hgap="10" vgap="8">
+        <Label text="Remitente existente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbRemitentes" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="RUT (ej: 12345678-5):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRutRemitente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre completo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombreRemitente" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefonoRemitente" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos Generales del Envío" styleClass="section-title"/>
+    <GridPane hgap="10" vgap="8">
+        <Label text="Tipo de envío:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoEnvio" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código (SB/PQ/CG-XXXXXX):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: SB-000125" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción (máx. 60):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Destinatario:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDestinatario" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Ciudad destino:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCiudadDestino" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Zona destino:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbZonaDestino" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos Específicos según Tipo" styleClass="section-title"/>
+    <GridPane hgap="10" vgap="8">
+        <Label text="[Sobre] Hojas (1-100):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHojas" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="[Sobre] Servicio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbServicioSobre" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="[Paquete] Peso kg (1-30):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPesoPaquete" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="[Paquete] Tamaño:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTamanoPaquete" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="[Carga] Peso kg (31-1000):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPesoCarga" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="[Carga] Bultos (1-10):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtBultosCarga" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#handleCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Envío" onAction="#handleGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
