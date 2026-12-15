@@ -16,7 +16,14 @@ public class Remitente {
     }
 
     public void setRut(String rut) {
-        this.rut = rut;
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT del remitente es obligatorio.");
+        }
+        String rutLimpio = rut.trim().toUpperCase();
+        if (!rutLimpio.matches("^\\d{7,8}-[0-9K]$")) {
+            throw new IllegalArgumentException("El RUT debe tener 7 u 8 dígitos, guion y dígito verificador (ej: 12345678-5).");
+        }
+        this.rut = rutLimpio;
     }
 
     public String getNombreCompleto() {
@@ -32,7 +39,14 @@ public class Remitente {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        if (telefono == null || telefono.trim().isEmpty()) {
+            throw new IllegalArgumentException("El teléfono del remitente es obligatorio.");
+        }
+        String telLimpio = telefono.trim();
+        if (!telLimpio.matches("^\\d{9}$")) {
+            throw new IllegalArgumentException("El teléfono del remitente debe tener exactamente 9 dígitos.");
+        }
+        this.telefono = telLimpio;
     }
 
     @Override
